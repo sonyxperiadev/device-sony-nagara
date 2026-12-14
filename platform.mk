@@ -179,25 +179,12 @@ PRODUCT_PACKAGES += \
     vendor.qti.camera.provider@2.7-aon-service_64.rc \
     model3.dat
 
-# KeyMint passthrough service init file
-# (executable is on odm)
-PRODUCT_PACKAGES += \
-    android.hardware.security.keymint-V1-ndk_platform.vendor \
-    android.hardware.security.keymint-V2-ndk.vendor \
-    android.hardware.security.rkp-V3-ndk_platform.vendor \
-    android.hardware.security.sharedsecret-V1-ndk.vendor \
-    libkeymaster_messages.vendor \
-    android.hardware.keymaster@4.1.vendor \
-    android.hardware.security.keymint-service-qti.rc \
-    vendor.qti.hardware.qseecom@1.0-service.rc
-
 PRODUCT_VENDOR_PROPERTIES += \
     ro.crypto.dm_default_key.options_format.version=2 \
     ro.crypto.volume.metadata.method=dm-default-key
 
 DEVICE_MANIFEST_FILE += \
-    $(PLATFORM_COMMON_PATH)/vintf/android.hardware.security.keymint-service-qti.xml \
-    $(PLATFORM_COMMON_PATH)/vintf/vendor.qti.hardware.qseecom_v1.0.xml
+    $(PLATFORM_COMMON_PATH)/vintf/android.hardware.security.keymint-service-qti.xml
 
 # Lights
 PRODUCT_PACKAGES += \
