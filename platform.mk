@@ -82,9 +82,6 @@ TARGET_USES_QTI_CAMERA := true
 TARGET_USES_AON_CAMERA := true
 QTI_CAMERA_PROVIDER_SERVICE := 2.7
 
-# Lights HAL: Backlight
-TARGET_USES_SDE := true
-
 # Platform has been launched on Android 12 (API level 31)
 PRODUCT_SHIPPING_API_LEVEL := 31
 
