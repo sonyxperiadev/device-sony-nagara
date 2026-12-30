@@ -196,8 +196,7 @@ PRODUCT_PACKAGES += \
 
 # Sensors init
 PRODUCT_PACKAGES += \
-    sdsp-sensorspdr.rc \
-    slpistart.rc
+    sdsp-sensorspdr.rc
 
 # SPU
 PRODUCT_PACKAGES += \
