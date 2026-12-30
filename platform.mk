@@ -88,6 +88,12 @@ QTI_CAMERA_PROVIDER_SERVICE := 2.7
 # Platform has been launched on Android 12 (API level 31)
 PRODUCT_SHIPPING_API_LEVEL := 31
 
+# Init
+PRODUCT_COPY_FILES += \
+    $(SONY_ROOT)/vendor/etc/init/init.nagara.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.nagara.rc \
+    $(SONY_ROOT)/vendor/etc/init/init.nagara.pwr.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.nagara.pwr.rc \
+    $(SONY_ROOT)/vendor/etc/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
+
 # Device Specific Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
@@ -109,6 +115,10 @@ PRODUCT_COPY_FILES += \
 # Display
 PRODUCT_COPY_FILES += \
     $(SONY_ROOT)/vendor/etc/display/DPU8__.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display/DPU8__.xml
+
+# EVA Facedetection
+PRODUCT_COPY_FILES += \
+    $(SONY_ROOT)/vendor/etc/eva/facedetection/model3.dat:$(TARGET_COPY_OUT_VENDOR)/etc/eva/facedetection/model3.dat
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -168,16 +178,14 @@ PRODUCT_PACKAGES += \
     FrameworkOverlayNagara \
     SettingsOverlayNagara
 
-# Platform specific init
+# fstab
 PRODUCT_PACKAGES += \
-    init.nagara \
-    init.nagara.pwr \
-    ueventd
+    fstab.nagara \
+    fstab.nagara.vendor_ramdisk
 
 # Camera
 PRODUCT_PACKAGES += \
-    vendor.qti.camera.provider@2.7-aon-service_64.rc \
-    model3.dat
+    vendor.qti.camera.provider@2.7-aon-service_64.rc
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.crypto.dm_default_key.options_format.version=2 \
