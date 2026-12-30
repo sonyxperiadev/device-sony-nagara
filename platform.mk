@@ -170,7 +170,6 @@ PRODUCT_PACKAGES += \
 
 # Platform specific init
 PRODUCT_PACKAGES += \
-    tad.rc \
     init.nagara \
     init.nagara.pwr \
     ueventd
